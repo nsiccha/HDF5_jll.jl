@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/HDF5_jll.jl",
+    "ref": "dogfood",
+    "sha": "8030d7878a919e923e226cbf23f69195e5c4b5dd"
+  },
+  "upstream": {
+    "repo": "JuliaBinaryWrappers/HDF5_jll.jl",
+    "ref": "main",
+    "sha": "a6949453bb12fc3df91e63d584865de4354afca8"
+  },
+  "problems": [
+    {
+      "id": "native",
+      "title": "Use HDF5 with aws-c-s3 1.4",
+      "summary": "The S3 driver has to be rebuilt with the 1.4 series to use the updated AWS libraries. The fork supplies 2.3.1+0 for Linux x86_64 only. General lists 2.3.0+0.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "8030d7878a919e923e226cbf23f69195e5c4b5dd"
+        ],
+        "commits": []
+      },
+      "depends_on": [
+        "nsiccha/Yggdrasil#hdf5",
+        "nsiccha/aws_c_s3_jll.jl#native"
+      ],
+      "requires": [
+        {
+          "name": "aws_c_s3_jll",
+          "repo": "nsiccha/aws_c_s3_jll.jl",
+          "sha": "5ddc7c365fa9908912fadc6c70f9fbf154f01a48",
+          "why": "Matching native dependency for HDF5.",
+          "build": "1.4.1+0"
+        }
+      ],
+      "validation": [
+        {
+          "base": "8030d7878a919e923e226cbf23f69195e5c4b5dd",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load HDF5_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "HDF5_jll 2.3.1+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
